@@ -770,7 +770,7 @@ export const arMessages: Messages = {
       backToDashboard: "← العودة للوحة التحكم",
       newLiveStreamTitle: "إضافة بث مباشر",
       editLiveStreamTitle: "تعديل بث مباشر",
-      validationRequired: "الحقول المطلوبة: الكورس، العنوان، رابط البث، والموعد.",
+      validationRequired: "الحقول المطلوبة: الكورس، العنوان، ورابط البث.",
       saveFailedUpdate: "فشل التحديث",
       saveFailedCreate: "فشل الإنشاء",
       errorGeneric: "حدث خطأ",

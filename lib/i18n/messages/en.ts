@@ -773,7 +773,7 @@ export const enMessages: Messages = {
       backToDashboard: "← Back to dashboard",
       newLiveStreamTitle: "Add live stream",
       editLiveStreamTitle: "Edit live stream",
-      validationRequired: "Required: course, title, meeting link, and schedule.",
+      validationRequired: "Required: course, title, and meeting link.",
       saveFailedUpdate: "Update failed",
       saveFailedCreate: "Create failed",
       errorGeneric: "Something went wrong",

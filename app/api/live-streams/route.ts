@@ -31,7 +31,7 @@ export async function POST(request: NextRequest) {
     meetingUrl: string;
     meetingId?: string | null;
     meetingPassword?: string | null;
-    scheduledAt: string;
+    scheduledAt?: string;
     description?: string | null;
     order?: number;
   };
@@ -41,8 +41,8 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "طلب غير صالح" }, { status: 400 });
   }
   const { courseId, title, provider, meetingUrl, scheduledAt } = body;
-  if (!courseId?.trim() || !title?.trim() || !provider || !meetingUrl?.trim() || !scheduledAt) {
-    return NextResponse.json({ error: "المعلومات الناقصة: الكورس، العنوان، نوع البث، الرابط، وموعد البث مطلوبة" }, { status: 400 });
+  if (!courseId?.trim() || !title?.trim() || !provider || !meetingUrl?.trim()) {
+    return NextResponse.json({ error: "المعلومات الناقصة: الكورس، العنوان، نوع البث، والرابط مطلوبة" }, { status: 400 });
   }
   if (provider !== "zoom" && provider !== "google_meet") {
     return NextResponse.json({ error: "نوع البث يجب أن يكون zoom أو google_meet" }, { status: 400 });
@@ -63,7 +63,7 @@ export async function POST(request: NextRequest) {
       meeting_url: meetingUrl.trim(),
       meeting_id: body.meetingId?.trim() || null,
       meeting_password: body.meetingPassword?.trim() || null,
-      scheduled_at: new Date(scheduledAt),
+      scheduled_at: scheduledAt ? new Date(scheduledAt) : new Date(),
       description: body.description?.trim() || null,
       order: body.order ?? 0,
     });

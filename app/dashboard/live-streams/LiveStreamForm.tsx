@@ -47,7 +47,7 @@ export function LiveStreamForm({ courseOptions, initialData }: Props) {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
-    if (!form.courseId || !form.title.trim() || !form.meetingUrl.trim() || !form.scheduledAt) {
+    if (!form.courseId || !form.title.trim() || !form.meetingUrl.trim() || (isEdit && !form.scheduledAt)) {
       setError(t(`${F}.validationRequired`));
       return;
     }
@@ -88,7 +88,6 @@ export function LiveStreamForm({ courseOptions, initialData }: Props) {
             meetingUrl: form.meetingUrl.trim(),
             meetingId: form.meetingId.trim() || null,
             meetingPassword: form.meetingPassword.trim() || null,
-            scheduledAt: form.scheduledAt,
             description: form.description.trim() || null,
             order: form.order,
           }),
@@ -191,16 +190,18 @@ export function LiveStreamForm({ courseOptions, initialData }: Props) {
           placeholder={t(`${F}.meetingPasswordPlaceholder`)}
         />
       </div>
-      <div>
-        <label className="mb-1 block text-sm font-medium text-[var(--color-foreground)]">{t(`${F}.labelScheduledAt`)}</label>
-        <input
-          type="datetime-local"
-          value={form.scheduledAt}
-          onChange={(e) => setForm((f) => ({ ...f, scheduledAt: e.target.value }))}
-          className="w-full rounded-[var(--radius-btn)] border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 text-sm"
-          required
-        />
-      </div>
+      {isEdit && (
+        <div>
+          <label className="mb-1 block text-sm font-medium text-[var(--color-foreground)]">{t(`${F}.labelScheduledAt`)}</label>
+          <input
+            type="datetime-local"
+            value={form.scheduledAt}
+            onChange={(e) => setForm((f) => ({ ...f, scheduledAt: e.target.value }))}
+            className="w-full rounded-[var(--radius-btn)] border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 text-sm"
+            required
+          />
+        </div>
+      )}
       <div>
         <label className="mb-1 block text-sm font-medium text-[var(--color-foreground)]">{t(`${F}.labelDescription`)}</label>
         <textarea
